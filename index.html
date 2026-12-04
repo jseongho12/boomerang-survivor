@@ -351,8 +351,8 @@
   }));
 
   const TYPES = {
-    normal: { radius: 12, hp: 24, speed: 58, damage: 10, color: '#f65b77', xp: 2 },
-    runner: { radius: 8, hp: 13, speed: 100, damage: 7, color: '#ffad54', xp: 1 },
+    normal: { radius: 12, hp: 24, speed: 58, damage: 8, color: '#f65b77', xp: 2 },
+    runner: { radius: 8, hp: 13, speed: 100, damage: 6, color: '#ffad54', xp: 1 },
     tank: { radius: 19, hp: 105, speed: 35, damage: 19, color: '#a16cff', xp: 6 },
     ranged: { radius: 11, hp: 39, speed: 50, damage: 9, color: '#fc74e5', xp: 4 },
     miniboss: { radius: 29, hp: 290, speed: 38, damage: 24, color: '#ff9b42', xp: 24 },
@@ -863,7 +863,7 @@
   function hurtPlayer(damage, sourceX, sourceY) {
     if (state !== 'playing' || player.invulnerable > 0) return;
     player.hp = Math.max(0, player.hp - damage);
-    player.invulnerable = .9;
+    player.invulnerable = 1.1;
     const dx = player.x - sourceX;
     const dy = player.y - sourceY;
     const length = Math.hypot(dx, dy) || 1;
