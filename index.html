@@ -389,7 +389,7 @@
       point.head = 0;
     }
     if (state !== 'playing') releaseInput();
-    player.x = clamp(player.x, 16, Math.max(16, W - 16));
+    player.x = clamp(player.x, 26 * scale, Math.max(26 * scale, W - 26 * scale));
     player.y = clamp(player.y, 16, Math.max(16, H - 16));
   }
   window.addEventListener('resize', resize, { passive: true });
@@ -843,7 +843,7 @@
     player.vy = lerp(player.vy, dy * maxSpeed, easing);
     player.x += player.vx * dt;
     player.y += player.vy * dt;
-    const margin = 16 * scale;
+    const margin = 26 * scale;
     const top = Math.min(158 + (H < 600 ? -25 : 0), H * .35);
     const minY = top + margin;
     const maxY = Math.max(minY, H - margin - 12);
