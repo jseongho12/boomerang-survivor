@@ -351,12 +351,12 @@
   }));
 
   const TYPES = {
-    normal: { radius: 12, hp: 24, speed: 49, damage: 10, color: '#f65b77', xp: 2 },
-    runner: { radius: 8, hp: 13, speed: 88, damage: 7, color: '#ffad54', xp: 1 },
-    tank: { radius: 19, hp: 105, speed: 29, damage: 19, color: '#a16cff', xp: 6 },
-    ranged: { radius: 11, hp: 39, speed: 43, damage: 9, color: '#fc74e5', xp: 4 },
-    miniboss: { radius: 29, hp: 290, speed: 35, damage: 24, color: '#ff9b42', xp: 24 },
-    boss: { radius: 42, hp: 780, speed: 33, damage: 34, color: '#ff3d69', xp: 65 }
+    normal: { radius: 12, hp: 24, speed: 58, damage: 10, color: '#f65b77', xp: 2 },
+    runner: { radius: 8, hp: 13, speed: 100, damage: 7, color: '#ffad54', xp: 1 },
+    tank: { radius: 19, hp: 105, speed: 35, damage: 19, color: '#a16cff', xp: 6 },
+    ranged: { radius: 11, hp: 39, speed: 50, damage: 9, color: '#fc74e5', xp: 4 },
+    miniboss: { radius: 29, hp: 290, speed: 38, damage: 24, color: '#ff9b42', xp: 24 },
+    boss: { radius: 42, hp: 780, speed: 35, damage: 34, color: '#ff3d69', xp: 65 }
   };
 
   // =========================================================
@@ -954,7 +954,7 @@
     }
     spawnClock -= dt;
     if (spawnClock <= 0) {
-      const interval = Math.max(.19, .72 - (wave - 1) * .05);
+      const interval = Math.max(.19, .62 - (wave - 1) * .045);
       const amount = wave >= 12 ? 4 : wave >= 6 ? 3 : wave >= 3 ? 2 : 1;
       for (let i = 0; i < amount; i++) spawnEnemy();
       spawnClock = interval;
