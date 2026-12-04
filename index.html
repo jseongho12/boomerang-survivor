@@ -1181,8 +1181,8 @@
   // =========================================================
   // 회전 부메랑
   // =========================================================
-  function getOrbitRadius() { return (47 + upgrades.orbit * 8) * scale; }
-  function getOrbitSize() { return (15 + upgrades.orbit * 2.2) * scale; }
+  function getOrbitRadius() { return (52 + upgrades.orbit * 8) * scale; }
+  function getOrbitSize() { return (17 + upgrades.orbit * 2.4) * scale; }
 
   function updateOrbit(dt) {
     const tier = upgrades.orbit;
@@ -1654,8 +1654,8 @@
   function drawPlayer() {
     if (player.invulnerable > 0 && Math.floor(player.invulnerable * 16) % 2 === 0) ctx.globalAlpha = .36;
     const speed = Math.hypot(player.vx, player.vy);
-    circle(ctx, player.x, player.y + 4 * scale, 18 * scale, 'rgba(73,245,221,.035)', 'rgba(73,245,221,.3)', 1);
-    drawCharacter(ctx, player.x, player.y, scale, player.walk, speed > 8, player.vx / scale, player.vy / scale, player.facing);
+    circle(ctx, player.x, player.y + 5 * scale, 22 * scale, 'rgba(73,245,221,.04)', 'rgba(73,245,221,.3)', 1);
+    drawCharacter(ctx, player.x, player.y, scale * 1.35, player.walk, speed > 8, player.vx / (scale * 1.35), player.vy / (scale * 1.35), player.facing);
     ctx.globalAlpha = 1;
   }
 
