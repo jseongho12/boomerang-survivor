@@ -2028,6 +2028,24 @@
     }
   }
 
+  // 오류 수집(개발 확인용, 화면에는 영향 없음)
+  window.__err = window.__err || [];
+  window.addEventListener('error', e => window.__err.push(String(e.message)));
+  window.addEventListener('unhandledrejection', e => window.__err.push('rejection: ' + e.reason));
+  window.__bs = {
+    get state() { return state; },
+    get level() { return level; },
+    get kills() { return kills; },
+    get xp() { return xp; },
+    get wave() { return wave; },
+    get elapsed() { return elapsed; },
+    get orbitCount() { return orbitCounts[upgrades.orbit]; },
+    get playerState() { return { x: player.x, y: player.y, hp: player.hp, maxHp: player.maxHp, vx: player.vx, vy: player.vy }; },
+    get enemyCount() { let n = 0; for (const e of enemies.items) if (e.active) n++; return n; },
+    get activeThrown() { let n = 0; for (const t of thrown.items) if (t.active) n++; return n; },
+    get errors() { return window.__err.slice(); }
+  };
+
   resize();
   updateSoundButtons();
   showScreen('startScreen');
