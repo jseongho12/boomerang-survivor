@@ -867,8 +867,8 @@
     const dx = player.x - sourceX;
     const dy = player.y - sourceY;
     const length = Math.hypot(dx, dy) || 1;
-    player.vx += dx / length * 210 * scale;
-    player.vy += dy / length * 210 * scale;
+    player.vx += dx / length * 105 * scale;
+    player.vy += dy / length * 105 * scale;
     shake = Math.max(shake, 10 * scale);
     screenFlash(COLORS.red, .29);
     emit(player.x, player.y, COLORS.red, 16, 155);
