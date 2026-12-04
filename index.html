@@ -954,7 +954,7 @@
     }
     spawnClock -= dt;
     if (spawnClock <= 0) {
-      const interval = Math.max(.19, .62 - (wave - 1) * .045);
+      const interval = Math.max(.2, .78 - (wave - 1) * .05);
       const amount = wave >= 12 ? 4 : wave >= 6 ? 3 : wave >= 3 ? 2 : 1;
       for (let i = 0; i < amount; i++) spawnEnemy();
       spawnClock = interval;
