@@ -617,7 +617,7 @@
     $('bossHud').classList.add('hidden');
     updateHUD();
     announce('WAVE 01', COLORS.cyan);
-    for (let i = 0; i < 3; i++) spawnEnemy('normal');
+    for (let i = 0; i < 4; i++) spawnEnemy('normal');
     track('game_start', { mode: 'endless' });
   }
 
@@ -954,8 +954,8 @@
     }
     spawnClock -= dt;
     if (spawnClock <= 0) {
-      const interval = Math.max(.21, 1.05 - (wave - 1) * .062);
-      const amount = wave >= 12 ? 3 : wave >= 5 ? 2 : 1;
+      const interval = Math.max(.2, .82 - (wave - 1) * .055);
+      const amount = wave >= 14 ? 4 : wave >= 7 ? 3 : wave >= 4 ? 2 : 1;
       for (let i = 0; i < amount; i++) spawnEnemy();
       spawnClock = interval;
     }
@@ -1191,7 +1191,7 @@
     const size = getOrbitSize();
     const speed = 2.8 + tier * .68;
     orbitAngle = (orbitAngle + speed * dt) % TAU;
-    const damage = (19 + tier * 7) * (1 + upgrades.damage * .23);
+    const damage = (22 + tier * 7) * (1 + upgrades.damage * .23);
     for (let i = 0; i < count; i++) {
       const point = orbitPoints[i];
       const angle = orbitAngle + i / count * TAU;
@@ -1998,10 +1998,12 @@
       ctx.restore();
     }
     if (player.hp / player.maxHp < .25 && state !== 'over') {
-      const alpha = .11 + Math.sin(visualTime * 5) * .07;
-      ctx.strokeStyle = `rgba(255,45,70,${alpha})`;
-      ctx.lineWidth = 14 * scale;
-      ctx.strokeRect(0, 0, W, H);
+      const pulse = (Math.sin(visualTime * 5) + 1) * .5;
+      const low = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .26, W / 2, H / 2, Math.max(W, H) * .62);
+      low.addColorStop(0, 'rgba(255,40,70,0)');
+      low.addColorStop(1, `rgba(255,26,58,${.16 + pulse * .15})`);
+      ctx.fillStyle = low;
+      ctx.fillRect(0, 0, W, H);
     }
   }
 
